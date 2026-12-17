@@ -46,74 +46,75 @@ Flow:
 
 Function list:
 
-<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #1a1d23; padding: 1.5rem; border-radius: 12px; max-width: 960px; margin: 1rem auto; overflow-x: auto;">
-  <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; color: #e2e8f0; min-width: 680px;">
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #1a1d23; padding: 1.5rem; border-radius: 12px; max-width: 1000px; margin: 1rem auto; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; color: #e2e8f0; min-width: 1000;">
     <thead>
       <tr style="border-bottom: 2px solid #475569;">
-        <th style="text-align: left; padding: 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">动作</th>
-        <th style="text-align: left; padding: 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">谁调用</th>
-        <th style="text-align: left; padding: 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700;">时间 / 状态</th>
-        <th style="text-align: left; padding: 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700;">资金方向</th>
+        <th style="text-align: left; padding: 0.7rem 2.8rem 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">Action</th>
+        <th style="text-align: left; padding: 0.7rem 2.8rem 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">Caller</th>
+        <th style="text-align: left; padding: 0.7rem 2.8rem 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">Time / State</th>
+        <th style="text-align: left; padding: 0.7rem 0.6rem; color: #f1f5f9; font-weight: 700; white-space: nowrap;">Fund Flow</th>
       </tr>
     </thead>
     <tbody>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #93c5fd; font-weight: 600; white-space: nowrap;">depositLend</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">出借人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &lt; settleTime 且 MATCH</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">出借人将 BUSD 转入池子</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #93c5fd; font-weight: 600; white-space: nowrap;">depositLend</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Lender</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">before settle · MATCH</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Lender transfers BUSD into the pool</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #93c5fd; font-weight: 600; white-space: nowrap;">depositBorrow</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">借款人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &lt; settleTime 且 MATCH</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">借款人将 BTC 转入池子</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #93c5fd; font-weight: 600; white-space: nowrap;">depositBorrow</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Borrower</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">before settle · MATCH</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Borrower transfers BTC into the pool</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">claimLend</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">出借人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &gt; settleTime 且非 MATCH / UNDONE</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">只铸造 sp，资金不动</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">claimLend</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Lender</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">after settle · EXECUTION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Only mints sp; funds do not move</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">claimBorrow</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">借款人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &gt; settleTime 且非 MATCH / UNDONE</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">铸造 jp + 发放贷款 BUSD</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">claimBorrow</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Borrower</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">after settle · EXECUTION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Mints jp + disburses loan BUSD</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">refundLend</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">出借人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &gt; settleTime 且非 MATCH / UNDONE</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">将未撮合的 BUSD 退给出借人</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">refundLend</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Lender</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">after settle · EXECUTION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Refunds unmatched BUSD to lender</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">refundBorrow</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">借款人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">now &gt; settleTime 且非 MATCH / UNDONE</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">将未使用的 BTC 退给借款人</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #6ee7b7; font-weight: 600; white-space: nowrap;">refundBorrow</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Borrower</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">after settle · EXECUTION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Refunds unused BTC to borrower</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fcd34d; font-weight: 600; white-space: nowrap;">withdrawLend</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">出借人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">FINISH / LIQUIDATION</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">销毁 sp，将本息对应的 BUSD 取出</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fcd34d; font-weight: 600; white-space: nowrap;">withdrawLend</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Lender</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">· FINISH / LIQUIDATION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Burns sp, withdraws principal + interest BUSD</td>
       </tr>
       <tr style="border-bottom: 1px solid #334155;">
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fcd34d; font-weight: 600; white-space: nowrap;">withdrawBorrow</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">借款人</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">FINISH / LIQUIDATION</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">销毁 jp，将剩余 BTC 取出</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fcd34d; font-weight: 600; white-space: nowrap;">withdrawBorrow</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Borrower</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">· FINISH / LIQUIDATION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Burns jp, withdraws remaining BTC</td>
       </tr>
       <tr>
-        <td style="padding: 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fca5a5; font-weight: 600; white-space: nowrap;">liquidate</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">多签</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">EXECUTION 且 now &gt; settleTime</td>
-        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">卖出抵押物换 BUSD 还债，剩余抵押物归借款人</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; font-family: 'SF Mono','Fira Code',monospace; color: #fca5a5; font-weight: 600; white-space: nowrap;">liquidate</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">Multisig</td>
+        <td style="padding: 0.65rem 2.8rem 0.65rem 0.6rem; color: #cbd5e1; white-space: nowrap;">after settle · EXECUTION</td>
+        <td style="padding: 0.65rem 0.6rem; color: #cbd5e1;">Sells collateral for BUSD to repay debt; <br>remaining collateral returned to borrower</td>
       </tr>
     </tbody>
   </table>
 </div>
+
 
 Settle (**Matching function**) :
 
