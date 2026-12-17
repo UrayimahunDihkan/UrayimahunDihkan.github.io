@@ -161,6 +161,9 @@ Settle (**Matching function**) :
           <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; background: #0ea5e9; color: #fff; border-radius: 50%; font-size: 0.7rem; font-weight: 700; flex-shrink: 0;">4</span>
           <div style="color: #f1f5f9; font-weight: 600; font-size: 0.88rem;">lendSupply vs actualValue 比大小 → 看谁是瓶颈</div>
         </div>
+        <div style="color: #94a3b8; font-size: 0.82rem; line-height: 1.55; margin-bottom: 0.6rem; padding: 0.5rem 0.7rem; background: #1a2633; border-left: 3px solid #3b5a73; border-radius: 0 6px 6px 0;">
+          Either all the USDC can be lent out (leaving some collateral), or only part of the USDC can be lent out (leaving some USDC).
+        </div>
         <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
           <div style="flex: 1 1 170px; background: #1a2633; border: 1px solid #3b5a73; border-radius: 8px; padding: 0.8rem;">
             <div style="font-size: 0.75rem; color: #93c5fd; font-weight: 700; margin-bottom: 0.4rem;">lendSupply &gt; actualValue</div>
@@ -221,3 +224,4 @@ Settle (**Matching function**) :
     </ul>
   </div>
 </div>
+
